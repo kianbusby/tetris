@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Tetris</h1>
+        <div class="game-info">
+            <div class="score">
+                <h3>Score</h3>
+                <span id="score">0</span>
+            </div>
+            <div class="level">
+                <h3>Level</h3>
+                <span id="level">1</span>
+            </div>
+            <div class="lines">
+                <h3>Lines</h3>
+                <span id="lines">0</span>
+            </div>
+        </div>
+        <div class="game-board">
+            <canvas id="gameCanvas" width="300" height="600"></canvas>
+        </div>
+        <div class="controls">
+            <h3>Controls</h3>
+            <div class="desktop-controls">
+                <p>← → Move left/right</p>
+                <p>↓ Soft drop</p>
+                <p>↑ Rotate</p>
+                <p>Space Hard drop</p>
+                <p>P Pause</p>
+            </div>
+        </div>
+        
+        <!-- Mobile Swipe Instructions -->
+        <div class="mobile-instructions">
+            <p>Swipe to play: ← → ↑ ↓<br>Long-press for hard drop</p>
+        </div>
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>Game Over!</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button id="restartBtn">Play Again</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

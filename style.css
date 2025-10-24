@@ -1,0 +1,408 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden; /* Prevent scrolling */
+    margin: 0;
+    padding: 0;
+}
+
+/* Full screen mobile body */
+@media (max-width: 768px) {
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+    }
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.game-info {
+    display: flex;
+    gap: 30px;
+    text-align: center;
+}
+
+.game-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+
+.game-info span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: block;
+}
+
+.game-board {
+    border: 3px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background: #000;
+}
+
+#gameCanvas {
+    display: block;
+    border-radius: 7px;
+    outline: none; /* Remove focus outline */
+    cursor: pointer; /* Show it's interactive */
+    touch-action: none; /* Prevent default touch behaviors */
+    -webkit-touch-callout: none; /* Prevent callout on iOS */
+    -webkit-user-select: none; /* Prevent text selection */
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    transition: opacity 0.1s ease, transform 0.1s ease; /* Smooth touch feedback */
+    -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+}
+
+.controls {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.controls h3 {
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.controls p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #ffd700;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.game-over h2 {
+    color: #ff6b6b;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.game-over p {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+#restartBtn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#restartBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#restartBtn:active {
+    transform: translateY(0);
+}
+
+/* Mobile Swipe Instructions */
+.mobile-instructions {
+    display: none;
+    text-align: center;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.mobile-instructions p {
+    margin: 0;
+    font-weight: bold;
+}
+
+
+/* Hide desktop controls on mobile */
+@media (max-width: 768px) {
+    .desktop-controls {
+        display: none;
+    }
+    
+    .mobile-instructions {
+        display: block;
+    }
+    
+    .game-container {
+        padding: 0;
+        margin: 0;
+        max-width: 100vw;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        border-radius: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+        margin: 0;
+        text-align: center;
+        position: absolute;
+        top: 10px;
+        left: 0;
+        right: 0;
+        z-index: 10;
+    }
+    
+    .game-info {
+        gap: 10px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        margin: 0;
+        padding: 0 10px;
+        position: absolute;
+        top: 50px;
+        left: 0;
+        right: 0;
+        z-index: 10;
+    }
+    
+    .game-info h3 {
+        font-size: 0.7rem;
+    }
+    
+    .game-info span {
+        font-size: 0.9rem;
+    }
+    
+    .game-board {
+        margin: 0;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+        width: 100%;
+        height: 100%;
+    }
+    
+    #gameCanvas {
+        width: 90vw;
+        height: 90vh;
+        max-width: 400px;
+        max-height: 80vh;
+        min-height: 300px; /* Ensure minimum touch target size */
+        min-width: 250px;
+    }
+    
+    .controls {
+        display: none;
+    }
+    
+    .mobile-instructions {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        margin: 0;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .game-over {
+        padding: 20px;
+        margin: 0;
+        max-width: 100vw;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+        border-radius: 0;
+    }
+    
+    .game-over h2 {
+        font-size: 1.5rem;
+    }
+    
+    #restartBtn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 0;
+        margin: 0;
+        height: 100vh;
+        width: 100vw;
+        gap: 0;
+        border-radius: 0;
+    }
+    
+    h1 {
+        font-size: 1.2rem;
+        top: 5px;
+    }
+    
+    .game-info {
+        gap: 8px;
+        top: 35px;
+        padding: 0 5px;
+    }
+    
+    .game-info h3 {
+        font-size: 0.6rem;
+    }
+    
+    .game-info span {
+        font-size: 0.8rem;
+    }
+    
+    #gameCanvas {
+        width: 95vw;
+        height: 85vh;
+        max-width: 350px;
+        max-height: 75vh;
+        min-height: 250px; /* Ensure minimum touch target size */
+        min-width: 200px;
+    }
+    
+    .mobile-instructions {
+        bottom: 10px;
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+    
+    .game-over {
+        padding: 15px;
+        margin: 0;
+        max-width: 100vw;
+        width: 100vw;
+        height: 100vh;
+        font-size: 0.8rem;
+        border-radius: 0;
+    }
+    
+    .game-over h2 {
+        font-size: 1.3rem;
+    }
+    
+    #restartBtn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape mode for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .game-container {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        height: 100vh;
+        width: 100vw;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    h1 {
+        font-size: 1.1rem;
+        top: 5px;
+        left: 20px;
+        right: auto;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 8px;
+        top: 30px;
+        left: 20px;
+        right: auto;
+        padding: 0;
+    }
+    
+    .game-info h3 {
+        font-size: 0.6rem;
+    }
+    
+    .game-info span {
+        font-size: 0.8rem;
+    }
+    
+    .game-board {
+        order: 1;
+        flex: 1;
+        justify-content: center;
+    }
+    
+    #gameCanvas {
+        width: 60vw;
+        height: 90vh;
+        max-width: 300px;
+        max-height: 80vh;
+    }
+    
+    .mobile-instructions {
+        bottom: 10px;
+        right: 20px;
+        left: auto;
+        transform: none;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+}
